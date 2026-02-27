@@ -465,7 +465,7 @@ GL_CreateRenderer(SDL_Window * window, Uint32 flags)
         data->GL_ARB_debug_output_supported = SDL_TRUE;
         data->glGetPointerv(GL_DEBUG_CALLBACK_FUNCTION_ARB, (GLvoid **)&data->next_error_callback);
         data->glGetPointerv(GL_DEBUG_CALLBACK_USER_PARAM_ARB, &data->next_error_userparam);
-        glDebugMessageCallbackARBFunc(GL_HandleDebugMessage, renderer);
+        /*glDebugMessageCallbackARBFunc(GL_HandleDebugMessage, renderer);*/
 
         /* Make sure our callback is called when errors actually happen */
         data->glEnable(GL_DEBUG_OUTPUT_SYNCHRONOUS_ARB);

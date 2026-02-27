@@ -179,6 +179,12 @@ static LJ_AINLINE int CALL_MUNMAP(void *ptr, size_t size)
 
 #if defined(MAP_32BIT)
 
+// Just inline the definition here
+// Moai does a force include to patch the filesystem access but that also messes
+// up _GNU_SOURCE which is a really dumb feature
+extern void *mremap (void *__addr, size_t __old_len, size_t __new_len,
+		     int __flags, ...) __THROW;
+
 /* Actually this only gives us max. 1GB in current Linux kernels. */
 static LJ_AINLINE void *CALL_MMAP(size_t size)
 {

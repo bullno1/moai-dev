@@ -29,7 +29,6 @@ project ( luasocket )
   target_link_libraries ( luasocket ${LUA_LIB} )
 
   target_include_directories ( luasocket PUBLIC ${LUA_HEADERS})
-  add_dependencies ( luasocket lualib-static)
   set_target_properties( luasocket PROPERTIES FOLDER Third-Party )
 
    if ( BUILD_WINDOWS )
